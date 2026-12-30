@@ -45,7 +45,7 @@ const heroSlides = [
 let heroIndex=0;
 function showHeroSlide(index){
   heroIndex=(index+heroSlides.length)%heroSlides.length;
-  hero.style.backgroundImage='linear-gradient(90deg,#0b0c0f 0%,#0b0c0f30 22%,#0b0c0f00 60%),linear-gradient(0deg,#0b0c0f 0%,transparent 38%),url("'+heroSlides[heroIndex].image+'")';
+  document.querySelector(".hero")?.style.setProperty("--hero-image", 'url("'+heroSlides[heroIndex].image+'")');
   const title=hero.querySelector(".visual-caption strong");
   const count=hero.querySelector(".visual-caption span");
   if(title) title.textContent=heroSlides[heroIndex].title;
