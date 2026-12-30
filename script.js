@@ -38,9 +38,9 @@ categoryFilter.addEventListener("change", filterResources);
 const hero = document.querySelector(".hero-visual");
 const heroDots = [...document.querySelectorAll(".hero-dot")];
 const heroSlides = [
-  {image:"https://images.unsplash.com/photo-1473341304170-971cdfb5e4cc?auto=format&fit=crop&w=1600&q=90",title:"ENERGY IN MOTION"},
-  {image:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=90",title:"ENGINEERING IN ACTION"},
-  {image:"https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1600&q=90",title:"SMART INDUSTRIAL SYSTEMS"}
+  {image:"https://www.prodensa.com/hs-fs/hubfs/ai-automation-revolutionizing-precision-manufacturing-floors-rvs.jpg?width=1600",title:"ENERGY IN MOTION"},
+  {image:"https://adsorganico.com.br/digitb/20/1193-como-um-sistema-de-produc--o-pode-transformar-sua-ind-stria-2026-04-10-800.webp",title:"ENGINEERING IN ACTION"},
+  {image:"https://www.mechora.fun/industrial-automation-production-line-with-robotic.jpg",title:"SMART INDUSTRIAL SYSTEMS"}
 ];
 let heroIndex=0;
 function showHeroSlide(index){
