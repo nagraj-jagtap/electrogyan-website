@@ -1,60 +1,53 @@
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector(".nav-links");
-menuButton?.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-});
-navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  navigation.classList.remove("open");
-  menuButton?.setAttribute("aria-expanded", "false");
-}));
-document.getElementById("year").textContent = new Date().getFullYear();
+const menuButton=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".nav");
+menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.textContent=open?"×":"☰";});
+nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");menuButton.textContent="☰";}));
+const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();
 
-const searchInput = document.getElementById("searchInput");
-const categoryFilter = document.getElementById("categoryFilter");
-const resourceGrid = document.getElementById("resourceGrid");
-function filterResources() {
-  const query = searchInput.value.trim().toLowerCase();
-  const category = categoryFilter.value;
-  let visible = 0;
-  resourceGrid.querySelectorAll(".resource-card").forEach(card => {
-    const matchesText = card.textContent.toLowerCase().includes(query);
-    const matchesCategory = category === "all" || card.textContent.includes(category);
-    card.hidden = !(matchesText && matchesCategory);
-    if (!card.hidden) visible++;
-  });
-  const existingEmpty = resourceGrid.querySelector(".empty-state");
-  if (!visible && !existingEmpty) {
-    const empty = document.createElement("p");
-    empty.className = "empty-state";
-    empty.textContent = "No matching materials found. Try another search.";
-    resourceGrid.appendChild(empty);
-  } else if (visible && existingEmpty) existingEmpty.remove();
-}
-searchInput.addEventListener("input", filterResources);
-categoryFilter.addEventListener("change", filterResources);
-
-// Automatic premium hero image carousel
-const hero = document.querySelector(".hero-visual");
-const heroDots = [...document.querySelectorAll(".hero-dot")];
-const heroSlides = [
-  {image:"https://www.prodensa.com/hs-fs/hubfs/ai-automation-revolutionizing-precision-manufacturing-floors-rvs.jpg?width=1600",title:"ENERGY IN MOTION"},
-  {image:"https://adsorganico.com.br/digitb/20/1193-como-um-sistema-de-produc--o-pode-transformar-sua-ind-stria-2026-04-10-800.webp",title:"ENGINEERING IN ACTION"},
-  {image:"https://www.mechora.fun/industrial-automation-production-line-with-robotic.jpg",title:"SMART INDUSTRIAL SYSTEMS"}
+// Hero carousel: four electrical and industrial scenes, with autoplay and manual controls.
+const slides=[...document.querySelectorAll(".hero-slide")];
+const dots=[...document.querySelectorAll(".slide-dots button")];
+const captions=[
+ ["INDUSTRY IN MOTION","Automation · Control · Smart Manufacturing"],
+ ["POWER TRANSFORMATION","Transformers · Substations · Grid"],
+ ["ENERGY GENERATION","Turbines · Generators · Power Plants"],
+ ["TRANSMISSION NETWORKS","High Voltage · Protection · Distribution"]
 ];
-let heroIndex=0;
-function showHeroSlide(index){
-  heroIndex=(index+heroSlides.length)%heroSlides.length;
-  document.querySelector(".hero")?.style.setProperty("--hero-image", 'url("'+heroSlides[heroIndex].image+'")');
-  const title=hero.querySelector(".visual-caption strong");
-  const count=hero.querySelector(".visual-caption span");
-  if(title) title.textContent=heroSlides[heroIndex].title;
-  if(count) count.textContent=String(heroIndex+1).padStart(2,"0")+" / 03";
-  heroDots.forEach((dot,i)=>dot.classList.toggle("active",i===heroIndex));
+let current=0,timer;
+function showSlide(index){
+ if(!slides.length)return;
+ current=(index+slides.length)%slides.length;
+ slides.forEach((slide,i)=>slide.classList.toggle("active",i===current));
+ dots.forEach((dot,i)=>dot.classList.toggle("active",i===current));
+ const count=document.querySelector(".slide-count"),title=document.querySelector(".slide-title"),desc=document.querySelector(".hero-caption small");
+ if(count)count.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
+ if(title)title.textContent=captions[current][0];
+ if(desc)desc.textContent=captions[current][1];
 }
-document.querySelector(".hero-prev")?.addEventListener("click",()=>showHeroSlide(heroIndex-1));
-document.querySelector(".hero-next")?.addEventListener("click",()=>showHeroSlide(heroIndex+1));
-heroDots.forEach((dot,i)=>dot.addEventListener("click",()=>showHeroSlide(i)));
-let heroTimer=setInterval(()=>showHeroSlide(heroIndex+1),5000);
-hero?.addEventListener("mouseenter",()=>clearInterval(heroTimer));
-hero?.addEventListener("mouseleave",()=>heroTimer=setInterval(()=>showHeroSlide(heroIndex+1),5000));
+function start(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),5500);}
+document.querySelector(".slide-prev")?.addEventListener("click",()=>{showSlide(current-1);start();});
+document.querySelector(".slide-next")?.addEventListener("click",()=>{showSlide(current+1);start();});
+dots.forEach((dot,i)=>dot.addEventListener("click",()=>{showSlide(i);start();}));
+document.querySelector(".hero")?.addEventListener("mouseenter",()=>clearInterval(timer));
+document.querySelector(".hero")?.addEventListener("mouseleave",start);
+showSlide(0);start();
+
+// Search from either search box and filter the PDF cards by category.
+const search=document.getElementById("searchInput"),topSearch=document.getElementById("topSearch"),filter=document.getElementById("categoryFilter"),grid=document.getElementById("resourceGrid");
+function applyFilters(){
+ if(!grid)return;
+ const query=((search?.value||topSearch?.value||"").trim()).toLowerCase();
+ const category=filter?.value||"all";let count=0;
+ grid.querySelectorAll(".resource-card").forEach(card=>{
+  const text=card.textContent.toLowerCase();
+  const matchText=!query||text.includes(query);
+  const matchCategory=category==="all"||card.dataset.category===category;
+  card.hidden=!(matchText&&matchCategory);if(!card.hidden)count++;
+ });
+ let empty=grid.querySelector(".empty-state");
+ if(count===0&&!empty){empty=document.createElement("p");empty.className="empty-state";empty.textContent="No matching study material found. Try another search.";grid.appendChild(empty);}
+ if(count>0&&empty)empty.remove();
+}
+search?.addEventListener("input",()=>{if(topSearch)topSearch.value=search.value;applyFilters();});
+topSearch?.addEventListener("input",()=>{if(search)search.value=topSearch.value;applyFilters();document.getElementById("library")?.scrollIntoView({behavior:"smooth",block:"start"});});
+filter?.addEventListener("change",applyFilters);
