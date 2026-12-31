@@ -8,9 +8,18 @@
 <title>ElectroGyan.in | Learn Electrical. Explore Automation.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=eg-study-material-3">
+<link rel="stylesheet" href="styles.css?v=eg-entry-confirm-1">
 </head>
 <body>
+<div class="entry-consent" id="entryConsent" role="dialog" aria-modal="true" aria-labelledby="consentTitle" aria-describedby="consentText" hidden>
+ <div class="consent-panel">
+  <div class="consent-mark">⚡</div>
+  <h2 id="consentTitle">Welcome to ElectroGyan.in</h2>
+  <p id="consentText">Before entering, please read our <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy &amp; Safety Policy</a>. This website provides educational resources and links to third-party services such as Google Drive. Please avoid sharing personal or sensitive information, and scan downloaded files before opening them. By continuing, you acknowledge this notice.</p>
+  <button type="button" id="consentAccept">I Understand &amp; Enter</button>
+  <small>Your choice is saved on this device.</small>
+ </div>
+</div>
 <header class="header">
  <a class="brand" href="#home"><img src="assets/electrogyan-logo.jpg" alt="ElectroGyan logo"><span>Electro<strong>Gyan</strong><small>.in</small><em>Learn · Explore · Grow</em></span></a>
  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -50,7 +59,8 @@
 </section>
 <section class="library" id="library"><div class="section library-inner">
  <div class="section-top"><div><div class="eyebrow">THE ELECTROGYAN LIBRARY</div><h2>Download & learn from <b>the best resources.</b></h2></div><p>Useful PDF guides, wiring diagrams and notes for your class, practicals and career.</p></div>
- <div class="library-tools"><label class="search-field">⌕ <input id="searchInput" type="search" placeholder="Search PDFs, topics or subjects..."></label><select id="categoryFilter"><option value="all">All</option><option value="Electrical Basics">Electrical Basics</option><option value="Electrical Components">Electrical Components</option><option value="Electrical Machines">Electrical Machines</option><option value="Power Electronics"> <div class="resource-grid" id="resourceGrid">
+ <div class="library-tools"><label class="search-field">⌕ <input id="searchInput" type="search" placeholder="Search PDFs, topics or subjects..."></label><select id="categoryFilter"><option value="all">All</option><option value="Electrical Basics">Electrical Basics</option><option value="Electrical Components">Electrical Components</option><option value="Electrical Machines">Electrical Machines</option><option value="Power Electronics">Power Electronics</option><option value="PLC">PLC</option><option value="SCADA">SCADA</option></select></div>
+ <div class="resource-grid" id="resourceGrid">
   <article class="resource-card" data-category="PLC"><div class="resource-image plc"></div><div class="resource-body"><span class="pdf-label">PLC PROGRAMMING</span><h3>PLC Ladder</h3><p>Introduction to PLC ladder logic and programming concepts.</p><div class="resource-foot"><span>PLC</span><a href="https://drive.google.com/file/d/1zy5pkcQWMoPT5T9OmvopOq0kA2m5y-n1/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open PDF ↗</a></div></div></article>
   <article class="resource-card" data-category="Electrical Machines"><div class="resource-image plc"></div><div class="resource-body"><span class="pdf-label">MOTOR STARTER GUIDE</span><h3>Star Delta Starter Guide</h3><p>Study the star-delta motor starting method and control sequence.</p><div class="resource-foot"><span>Electrical Machines</span><a href="https://drive.google.com/file/d/1Ks-2Ivm67rLHMKbbTV-pwVYrDPpuYsUL/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open PDF ↗</a></div></div></article>
   <article class="resource-card" data-category="Power Electronics"><div class="resource-image smps"></div><div class="resource-body"><span class="pdf-label">POWER ELECTRONICS</span><h3>SMPS</h3><p>Study switched-mode power supply fundamentals.</p><div class="resource-foot"><span>Power Electronics</span><a href="https://drive.google.com/file/d/16TjIYaH2bDiI_Ht8P2adUw7HZisQNGRL/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open PDF ↗</a></div></div></article>
@@ -61,7 +71,6 @@
   <article class="resource-card" data-category="PLC"><div class="resource-image plc"></div><div class="resource-body"><span class="pdf-label">SENSOR INTERFACING</span><h3>Proximity Sensor in PLC</h3><p>Understand proximity sensor interfacing with a PLC.</p><div class="resource-foot"><span>PLC</span><a href="https://drive.google.com/file/d/17JRhVYfogwd4Anl5I8ltCHaeNtJcPg9F/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open PDF ↗</a></div></div></article>
   <article class="resource-card" data-category="SCADA"><div class="resource-image scada"></div><div class="resource-body"><span class="pdf-label">SCADA GUIDE</span><h3>SCADA Basics</h3><p>Introduction to SCADA architecture, monitoring and industrial control.</p><div class="resource-foot"><span>SCADA</span><a href="https://drive.google.com/file/d/1AFEaBWg2uefD5IKDJp96BejWmNzbnaeY/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open PDF ↗</a></div></div></article>
   <article class="resource-card" data-category="PLC"><div class="resource-image plc"></div><div class="resource-body"><span class="pdf-label">PLC WIRING GUIDE</span><h3>PLC Wiring Guide</h3><p>PLC power, input and output wiring, sensors and connections.</p><div class="resource-foot"><span>PLC</span><a href="https://drive.google.com/file/d/1sdljnXCjH5Crq2HdSzQt_Z0Dcj2r4LCQ/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open PDF ↗</a></div></div></article>
- </div>><span>Industrial Automation</span><a href="#library">PDF upload in progress</a></div></div></article>
  </div><p class="library-note">New study resources are added regularly. Always follow the equipment manual and electrical safety rules while working on real installations.</p>
 </div></section>
 <section class="about section" id="about"><div class="about-logo"><img src="assets/electrogyan-logo.jpg" alt="ElectroGyan"></div><div><div class="eyebrow dark">ABOUT ELECTROGYAN</div><h2>Not just notes. A complete <b>electrical learning hub.</b></h2><p>ElectroGyan.in helps ITI, Diploma and Electrical Engineering students understand concepts through clear explanations, technical diagrams and practical study resources.</p><a class="text-link" href="https://www.instagram.com/electrogyan.in/" target="_blank" rel="noreferrer">Follow @electrogyan.in ↗</a></div></section>
