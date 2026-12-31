@@ -11,9 +11,9 @@
 
 
 /* First-visit privacy and safety confirmation */
-.entry-consent{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:14px;background:rgba(2,8,18,.42)}
+.entry-consent{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,18,.42)}
 .entry-consent[hidden]{display:none}
-.consent-panel{width:min(980px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;border:1px solid #344d6c;border-radius:12px;background:linear-gradient(110deg,#10243d,#071426);box-shadow:0 12px 38px #0007;text-align:left}
+.consent-panel{width:min(680px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;border:1px solid #344d6c;border-radius:12px;background:linear-gradient(110deg,#10243d,#071426);box-shadow:0 12px 38px #0007;text-align:left}
 .consent-mark{font-size:22px;color:#ff9b43}
 .consent-panel h2{margin:0 0 4px;font:700 15px "Manrope",sans-serif;color:#f4f7fc}
 .consent-panel p{margin:0;color:#b9c7d8;font:400 10px/1.6 "Inter",sans-serif;text-align:left}
