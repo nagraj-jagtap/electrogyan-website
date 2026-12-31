@@ -58,3 +58,19 @@ document.querySelectorAll('a[target="_blank"]').forEach(link=>{
   rel.add("noopener");rel.add("noreferrer");
   link.setAttribute("rel",[...rel].join(" "));
 });
+
+
+// Show a small privacy and safety notice on the first visit to this browser.
+const consentLayer=document.getElementById("entryConsent");
+const consentButton=document.getElementById("consentAccept");
+const consentKey="electrogyan_privacy_notice_accepted_v1";
+if(consentLayer){
+  let accepted=false;
+  try{accepted=localStorage.getItem(consentKey)==="yes";}catch(_error){}
+  if(!accepted){consentLayer.hidden=false;document.body.classList.add("consent-locked");}
+  consentButton?.addEventListener("click",()=>{
+    try{localStorage.setItem(consentKey,"yes");}catch(_error){}
+    consentLayer.hidden=true;
+    document.body.classList.remove("consent-locked");
+  });
+}
