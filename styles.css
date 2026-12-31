@@ -8,3 +8,16 @@
 @media(max-width:1100px){.phone-preview{right:2%;width:245px;opacity:.98}.hero-content{width:62%;padding-right:210px}.phone-preview .phone-hero>b{font-size:16px}}
 @media(max-width:800px){.phone-preview{display:none}.hero-content{width:90%;padding-right:0}.feature-strip{grid-template-columns:repeat(3,1fr)}.feature-strip .feature-brand{grid-column:1/-1;border-top:1px solid #263d5a;padding-top:15px}}
 @media(max-width:540px){.feature-strip{grid-template-columns:1fr 1fr;gap:12px;padding:20px 6%}.feature-strip>div{border:0}.feature-strip .feature-brand{grid-column:1/-1}.feature-strip .feature-brand b{font-size:18px}}
+
+
+/* First-visit privacy and safety confirmation */
+.entry-consent{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,18,.84);backdrop-filter:blur(7px)}
+.entry-consent[hidden]{display:none}
+.consent-panel{width:min(430px,100%);padding:22px 23px 18px;border:1px solid #344d6c;border-radius:14px;background:linear-gradient(145deg,#10243d,#071426);box-shadow:0 24px 80px #0009;text-align:center}
+.consent-mark{font-size:22px;color:#ff9b43}
+.consent-panel h2{margin:8px 0 10px;font:700 19px "Manrope",sans-serif;color:#f4f7fc}
+.consent-panel p{margin:0;color:#b9c7d8;font:400 10px/1.75 "Inter",sans-serif;text-align:left}
+.consent-panel p a{color:#ffad60;text-decoration:underline;text-underline-offset:3px}
+.consent-panel button{margin-top:16px;width:100%;padding:11px 15px;border:0;border-radius:7px;background:linear-gradient(135deg,#ffa323,#f36a0b);color:#101827;font:800 11px "Inter",sans-serif;cursor:pointer}
+.consent-panel>small{display:block;margin-top:9px;color:#8193aa;font:400 9px "Inter",sans-serif}
+body.consent-locked{overflow:hidden}
