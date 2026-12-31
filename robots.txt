@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nagraj-jagtap.github.io/electrogyan-website/sitemap.xml
