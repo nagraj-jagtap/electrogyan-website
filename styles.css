@@ -13,12 +13,12 @@
 /* First-visit privacy and safety confirmation */
 .entry-consent{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,18,.42)}
 .entry-consent[hidden]{display:none}
-.consent-panel{width:min(680px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;border:1px solid #344d6c;border-radius:12px;background:linear-gradient(110deg,#10243d,#071426);box-shadow:0 12px 38px #0007;text-align:left}
+.consent-panel{width:min(560px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:18px 20px;border:1px solid #344d6c;border-radius:12px;background:linear-gradient(110deg,#10243d,#071426);box-shadow:0 12px 38px #0007;text-align:left}
 .consent-mark{font-size:22px;color:#ff9b43}
 .consent-panel h2{margin:0 0 4px;font:700 15px "Manrope",sans-serif;color:#f4f7fc}
 .consent-panel p{margin:0;color:#b9c7d8;font:400 10px/1.6 "Inter",sans-serif;text-align:left}
 .consent-panel p a{color:#ffad60;text-decoration:underline;text-underline-offset:3px}
 .consent-panel button{margin:0;white-space:nowrap;padding:11px 15px;border:0;border-radius:7px;background:linear-gradient(135deg,#ffa323,#f36a0b);color:#101827;font:800 11px "Inter",sans-serif;cursor:pointer}
 .consent-panel>small{grid-column:2/-1;margin-top:-8px;color:#8193aa;font:400 9px "Inter",sans-serif}
-@media(max-width:620px){.entry-consent{padding:10px}.consent-panel{grid-template-columns:auto minmax(0,1fr);gap:9px;padding:13px}.consent-panel button{grid-column:1/-1;width:100%}.consent-panel>small{grid-column:1/-1;margin:0;text-align:center}}
+@media(max-width:620px){.entry-consent{padding:16px;align-items:center}.consent-panel{width:min(390px,100%);grid-template-columns:1fr;justify-items:center;gap:11px;padding:20px 18px;text-align:center}.consent-mark{font-size:25px}.consent-panel h2{text-align:center;font-size:16px}.consent-panel p{text-align:center;font-size:11px;line-height:1.65}.consent-panel button{grid-column:auto;width:auto;justify-self:center;margin-top:4px;padding:12px 18px}.consent-panel>small{grid-column:auto;margin:0;text-align:center}}
 body.consent-locked{overflow:hidden}
