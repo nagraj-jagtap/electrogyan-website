@@ -51,3 +51,10 @@ function applyFilters(){
 search?.addEventListener("input",()=>{if(topSearch)topSearch.value=search.value;applyFilters();});
 topSearch?.addEventListener("input",()=>{if(search)search.value=topSearch.value;applyFilters();document.getElementById("library")?.scrollIntoView({behavior:"smooth",block:"start"});});
 filter?.addEventListener("change",applyFilters);
+
+// Security hardening for links opened in a new tab.
+document.querySelectorAll('a[target="_blank"]').forEach(link=>{
+  const rel=new Set((link.getAttribute("rel")||"").split(/\\s+/).filter(Boolean));
+  rel.add("noopener");rel.add("noreferrer");
+  link.setAttribute("rel",[...rel].join(" "));
+});
